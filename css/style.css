@@ -1,0 +1,280 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: 70px;
+  font-family: 'Segoe UI', sans-serif;
+  background: #ffffff;
+  color: #222;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* HERO */
+.hero {
+  min-height: 85vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+}
+
+/* PREMIUM SERVICE CARDS */
+.service-card.premium {
+  position: relative;
+  padding: 40px 30px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff, #fafafa);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  text-align: center;
+  transition: all 0.35s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+/* Gradient top border */
+.service-card.premium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #0d6efd, #6610f2);
+}
+
+/* Icon circle */
+.service-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: #ffffff;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 10px 25px rgba(13,110,253,0.4);
+}
+
+/* Text */
+.service-card h5 {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Hover effect */
+.service-card.premium:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+}
+
+/* Dark mode support */
+.dark-mode .service-card.premium {
+  background: linear-gradient(180deg, #1e1e1e, #181818);
+  color: #ffffff;
+}
+
+.dark-mode .service-card p {
+  color: #cccccc;
+}
+
+
+/* PORTFOLIO */
+.portfolio-section {
+  background: #f4f6f8;
+}
+
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-6px);
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  color: white;
+}
+
+/* CONTACT */
+.contact-form {
+  max-width: 500px;
+}
+
+/* WHATSAPP */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #25D366;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  text-decoration: none;
+}
+
+/* SAFE SCROLL ANIMATION */
+.animate {
+  opacity: 1;
+  transform: none;
+}
+
+.animate.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.animate.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.8s ease;
+}
+
+/* PAGE LOAD */
+.page-loaded {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* DARK MODE */
+.dark-mode {
+  background: #121212;
+  color: #ffffff;
+}
+
+.dark-mode .service-card {
+  background: #1e1e1e;
+  color: #ffffff;
+}
+
+.dark-mode .portfolio-section {
+  background: #1a1a1a;
+}
+
+
+.pricing-card {
+  background: white;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.pricing-card h2 {
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.pricing-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.pricing-card ul li {
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px);
+}
+
+.pricing-card.popular {
+  border: 2px solid #0d6efd;
+  transform: scale(1.05);
+}
+
+.dark-mode .pricing-card {
+  background: #1e1e1e;
+  color: white;
+}
+
+/* FLIP CARD FIXED */
+.flip-card {
+  perspective: 1000px;
+  width: 100%;
+  display: flex;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card-front, .flip-card-back {
+  backface-visibility: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: #f8f9fa;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Ensures proper height inside grid */
+.flip-card-front, .flip-card-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* FLIP on parent hover or button click */
+.flip-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Dark mode support */
+.dark-mode .flip-card-back {
+  background: #1e1e1e;
+  color: #fff;
+}
